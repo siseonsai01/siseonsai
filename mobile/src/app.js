@@ -459,10 +459,10 @@ function headHtml() {
 /* ---------- 선택 비교 그래프 (원본 choicePicture와 같은 축·같은 안쪽/바깥쪽) ----------
    바깥쪽은 앞 글자(P/V/S/D), 안쪽은 뒤 글자(F/H/M/B). 유형 계산은 그대로예요. */
 const graphAxes = [
-  { slot: 0, q: 1, inner: 'F', outer: 'P', label: 'P(놀이) / F(제자리)' },
+  { slot: 0, q: 1, inner: 'F', outer: 'P', label: 'P(제자리) / F(놀이)' },
   { slot: 1, q: 3, inner: 'H', outer: 'V', label: 'V(바닥) / H(책상)' },
-  { slot: 2, q: 4, inner: 'M', outer: 'S', label: 'S(놀이공간) / M(수납공간)' },
-  { slot: 3, q: 2, inner: 'B', outer: 'D', label: 'D(그대로) / B(옮기기)' },
+  { slot: 2, q: 4, inner: 'M', outer: 'S', label: 'S(수납공간) / M(놀이공간)' },
+  { slot: 3, q: 2, inner: 'B', outer: 'D', label: 'D(옮기기) / B(그대로)' },
 ];
 function choicePicture() {
   const center = [160, 125], dirs = [[0, -1], [1, 0], [0, 1], [-1, 0]];

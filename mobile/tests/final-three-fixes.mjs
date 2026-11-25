@@ -25,7 +25,7 @@ const calls=[];const c={cx:340,body:'Noto Sans KR',Q:Array.from({length:5},(_,i)
   calls.push({text,x,y,width,size,align});return y+String(text).split('\n').length*size*1.5;
  }};
 vm.createContext(c);vm.runInContext(axes+labels,c);
-for(const text of ['P(놀이) / F(제자리)','V(바닥) /\nH(책상)','S(놀이공간) / M(수납공간)','D(그대로) /\nB(옮기기)']){assert.ok(calls.some(x=>x.text===text));checks++;}
+for(const text of ['P(제자리) / F(놀이)','V(바닥) /\nH(책상)','S(수납공간) / M(놀이공간)','D(옮기기) /\nB(그대로)']){assert.ok(calls.some(x=>x.text===text));checks++;}
 const graphCalls=calls.filter(x=>x.y!==616);
 for(const x of graphCalls){const left=x.align==='center'?x.x-x.width/2:x.x;assert.ok(left>=92);assert.ok(left+x.width<=588);assert.ok(x.y>=660);assert.ok(x.y+String(x.text).split('\n').length*x.size*1.5<=1050);checks+=4;}
 const hint=calls.find(x=>x.text.startsWith('바깥쪽 ='));assert.equal(hint.y,1027);assert.ok(hint.size>=12);checks+=2;

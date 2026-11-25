@@ -64,7 +64,7 @@ vm.createContext(g);vm.runInContext(graph,g);
 const svg=g.choicePicture();
 assert.match(svg,/<g class="marks child"><circle cx="160" cy="59"/);checks++;
 assert.match(svg,/<g class="marks adult"><rect x="154" y="83"/);checks++;
-for (const label of ['P(놀이) / F(제자리)','V(바닥)','H(책상)','S(놀이공간) / M(수납공간)','D(그대로)','B(옮기기)']) {assert.ok(svg.includes(label));checks++;}
+for (const label of ['P(제자리) / F(놀이)','V(바닥)','H(책상)','S(수납공간) / M(놀이공간)','D(옮기기)','B(그대로)']) {assert.ok(svg.includes(label));checks++;}
 assert.ok(g.graphSection('함께 보기').includes('바깥쪽 = 앞 글자(P·V·S·D) | 안쪽 = 뒤 글자(F·H·M·B)'));checks++;
 const preview=fs.readFileSync(new URL('preview.html',root),'utf8');
 for (const script of preview.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)) new vm.Script(script[1]);
